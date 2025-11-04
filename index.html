@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuristic Robots 3D</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Reset & body */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { width: 100%; height: 100%; overflow-x: hidden; font-family: 'Orbitron', sans-serif; background: #0f0c29; color: #fff; }
+  
+  /* Canvas background */
+  canvas { display: block; position: fixed; top: 0; left: 0; z-index: -1; }
+
+  /* Hero Section */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    background: linear-gradient(90deg, #00f0ff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-flicker 2s infinite;
+  }
+
+  @keyframes text-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.5; }
+  }
+
+  .hero p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #ccc;
+  }
+
+  .hero button {
+    margin-top: 40px;
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid #00f0ff;
+    background: transparent;
+    color: #00f0ff;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+  }
+
+  .hero button:hover {
+    background: #00f0ff;
+    color: #111;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff inset;
+  }
+
+  /* Sections */
+  section {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #00f0ff33;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: #ff00ff;
+    box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff inset;
+  }
+
+  .card h3 {
+    margin-bottom: 15px;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .card p {
+    color: #ccc;
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid #444;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>FUTURISTIC ROBOTS</h1>
+    <p>Explore autonomous AI, robotics technology, and 3D interactive experiences.</p>
+    <button>Discover More</button>
+  </div>
+
+  <!-- Expertise Section -->
+  <section>
+    <h2>Our Expertise</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Industrial Automation</h3>
+        <p>Precision robots for manufacturing and heavy industries.</p>
+      </div>
+      <div class="card">
+        <h3>Medical Robotics</h3>
+        <p>Robots assisting surgeries and medical procedures with accuracy.</p>
+      </div>
+      <div class="card">
+        <h3>AI Integration</h3>
+        <p>Smart autonomous robots powered by artificial intelligence.</p>
+      </div>
+      <div class="card">
+        <h3>Exploration</h3>
+        <p>Robotic explorers for space, deep-sea, and extreme environments.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Futuristic Robotics. All Rights Reserved.
+  </footer>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    // Scene setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Create floating robot-like shape
+    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 128, 64);
+    const material = new THREE.MeshStandardMaterial({ color: 0x00f0ff, metalness: 0.8, roughness: 0.2, emissive: 0x00f0ff });
+    const torusKnot = new THREE.Mesh(geometry, material);
+    scene.add(torusKnot);
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xff00ff, 2, 100);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+
+    camera.position.z = 5;
+
+    // Mouse interaction
+    let mouseX = 0;
+    let mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 10;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 10;
+    });
+
+    // Animate
+    function animate() {
+      requestAnimationFrame(animate);
+      torusKnot.rotation.x += 0.01;
+      torusKnot.rotation.y += 0.01;
+      torusKnot.rotation.x += mouseY * 0.001;
+      torusKnot.rotation.y += mouseX * 0.001;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Responsive
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
